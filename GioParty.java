@@ -17,6 +17,9 @@ public class GioParty extends JPanel{
     int player1Score = 0;
     int player2Score = 0;
     int player3Score = 0;
+    private JFrame myJFrame;
+    private ImageIcon myPic;
+    private String fileName = "mafia1.jpeg";
     
     public void addBank(){
         for (int i = 1; i < 17; i++){
@@ -40,7 +43,7 @@ public class GioParty extends JPanel{
                 currentPlayer = 3;
                 break;
             }
-            System.out.println("Try again, SAMaggie");
+            System.out.println("Try again, goon");
     }
 
     }
@@ -103,6 +106,24 @@ public class GioParty extends JPanel{
         return false;
 
     }
+    public GioParty(){
+        myJFrame = new JFrame("Kill Maggie");
+        myJFrame.add(this);
 
-    
+        constructImage(fileName);
+        myJFrame.setVisible(true);
+    }
+
+    private void constructImage(String fileName) {
+        File imageFile = new File("./images/" + fileName);
+        // an ImageIcon is a class that contains an image and knows how to draw itself
+        myPic = new ImageIcon (imageFile.toString());
+        JLabel robotomizedMargot = new JLabel(myPic);
+        // sets the size of the window based on the picture loaded. 
+        myJFrame.setSize(myPic.getIconWidth(), myPic.getIconHeight() );
+        myJFrame.add(robotomizedMargot);
+    }
+    public static void main(String[] args) {
+        new GioParty();
+    }
 }
