@@ -161,7 +161,7 @@ public class GioParty extends JPanel{
     public GioParty(){
         myJFrame = new JFrame("GioParty");
         myJFrame.add(this);
-        constructImage("1-question1.jpeg");
+        constructImage("1-question5.jpg");
 
         cover1 = new DrawRectangle(1);
         cover2 = new DrawRectangle(2);
@@ -179,10 +179,6 @@ public class GioParty extends JPanel{
         cover14 = new DrawRectangle(14);
         cover15 = new DrawRectangle(15);
         cover16 = new DrawRectangle(16);
-        myJFrame.setVisible(true);
-        addBank();
-        addCoversToBank();
-        addAnswersToBank1();
         imageBank.add("1-question1.jpg");
         imageBank.add("1-question2.jpg");
         imageBank.add("1-question3.jpg");
@@ -199,9 +195,15 @@ public class GioParty extends JPanel{
         imageBank.add("1-question14.jpg");
         imageBank.add("1-question15.jpg");
         imageBank.add("1-question16.jpg");
+        myJFrame.setVisible(true);
+        addBank();
+        addCoversToBank();
+        addAnswersToBank1();
+        
 
 
         int q = askForQuestionNumber(questionBank1);
+        waitABeat(300);
         constructImage(imageBank.get(q-1));
         buzz();
         repaint();
@@ -229,7 +231,16 @@ public class GioParty extends JPanel{
         }
     }
     
+    public void waitABeat(int ms){
+        try {
+            Thread.sleep(ms); //milliseconds
+        } catch(Exception e){
+        
+        }
+    }
+    
     public static void main(String[] args) {
         new GioParty();
     }
+
 }
