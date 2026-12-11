@@ -88,7 +88,9 @@ public class GioParty extends JPanel{
 
     public void buzz(){
         while (true){
+            System.out.println("");
             System.out.println("BUZZ NOW");
+            System.out.println("");
             String hyperbaiter = scanner.nextLine().toLowerCase();
             if (hyperbaiter.substring(0,1).equals("z")){
                 currentPlayer = 1;
@@ -109,6 +111,7 @@ public class GioParty extends JPanel{
     public int askForQuestionNumber(ArrayList<Integer>l){
         boolean legal = false;
         while(!legal){
+            System.out.println("");
             System.out.println("Enter the question number of the question you wish to answer: (only numbers in the top right of questions on the board): ");
             int q = scanner.nextInt();
             scanner.nextLine();
@@ -120,9 +123,9 @@ public class GioParty extends JPanel{
         return 69420;
     }
 
-    public void doubleGioPartyTime(){
-        questionBankInUse++;
-    }
+    // public void doubleGioPartyTime(){
+    //     questionBankInUse++;
+    // }
 
     public int questionPoints(int q){
         int points = 0;
@@ -151,7 +154,7 @@ public class GioParty extends JPanel{
     
     public boolean checkCorrectAnswer(String a, int q){
         if(questionBankInUse==1){
-            if(a==answerBank1.get(q-1))
+            if(a.toLowerCase().equals(answerBank1.get(q-1)))
                 return true;
             return false;
         }
@@ -161,7 +164,7 @@ public class GioParty extends JPanel{
     public GioParty(){
         myJFrame = new JFrame("GioParty");
         myJFrame.add(this);
-        constructImage("1-question5.jpg");
+        constructImage("mafia1.jpeg");
 
         cover1 = new DrawRectangle(1);
         cover2 = new DrawRectangle(2);
@@ -203,8 +206,9 @@ public class GioParty extends JPanel{
 
 
         int q = askForQuestionNumber(questionBank1);
-        waitABeat(300);
+        waitABeat(1000);
         constructImage(imageBank.get(q-1));
+        waitABeat(3000);
         buzz();
         repaint();
         getAnswer(q);
@@ -216,7 +220,7 @@ public class GioParty extends JPanel{
 
     private void constructImage(String fileName) {
         File imageFile = new File("./images/" + fileName);
-        System.out.println("./images/" + fileName);
+        // System.out.println("./images/" + fileName);
         myPic = new ImageIcon (imageFile.toString());
         myJFrame.setSize(myPic.getIconWidth(), myPic.getIconHeight() );
     }
