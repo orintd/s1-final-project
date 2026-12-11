@@ -9,16 +9,13 @@ import java.awt.event.*;
 public class GioParty extends JPanel{
     Scanner scanner = new Scanner(System.in);
     ArrayList<Integer> questionBank1 = new ArrayList<>();
-    ArrayList<Integer> questionBank2 = new ArrayList<>();
     ArrayList<String> answerBank1 = new ArrayList<>();
-    ArrayList<String> answerBank2 = new ArrayList<>();
     ArrayList<DrawRectangle> coverBank = new ArrayList<>();
     ArrayList<Integer> coversToMake = new ArrayList<>();
     int questionBankInUse = 1;
     int currentPlayer = 1;
     int player1Score = 0;
     int player2Score = 0;
-    int player3Score = 0;
     private JFrame myJFrame;
     private ImageIcon myPic;
     // private String fileName = "mafia1.jpeg";
@@ -55,22 +52,22 @@ public class GioParty extends JPanel{
 
     public void buzz(){
         while (true){
-            String hyperbaiter = scanner.nextLine();
-            if (hyperbaiter.substring(0,1)=="z"){
+            System.out.println("BUZZ NOW");
+            String hyperbaiter = scanner.nextLine().toLowerCase();
+            if (hyperbaiter.substring(0,1).equals("z")){
                 currentPlayer = 1;
+                System.out.println("Player 1 is currently playing.");
                 break;
             }
-            if (hyperbaiter.substring(0,1)=="v"){
+            else if (hyperbaiter.substring(0,1).equals("m")){
                 currentPlayer = 2;
+                System.out.println("Player 2 is currently playing.");
                 break;
             }
-            if (hyperbaiter.substring(0,1)=="m"){
-                currentPlayer = 3;
-                break;
-            }
-            System.out.println("Try again, bozos");
-    }
+            else 
 
+                System.out.println("Try again, bozos");
+        }
     }
 
     public int askForQuestionNumber(ArrayList<Integer>l){
@@ -78,6 +75,7 @@ public class GioParty extends JPanel{
         while(!legal){
             System.out.println("Enter the question number of the question you wish to answer: (only numbers in the top right of questions on the board): ");
             int q = scanner.nextInt();
+            scanner.nextLine();
             if (l.contains(q)){
                 legal = true;
                 return q;
@@ -90,41 +88,32 @@ public class GioParty extends JPanel{
         questionBankInUse++;
     }
 
-    public int questionPoints(int q, int d){
+    public int questionPoints(int q){
         int points = 0;
         if (q%4 != 0)
             points = (q%4)*200;
         else
             points = 800;
-        if (d==2)
-            return points*2;
         return points;
     }
 
 
 
 
-    public void getAnswer(int q, int d){
+    public void getAnswer(int q){
         System.out.println("Answer:");
         String a = scanner.nextLine().toLowerCase(); //Check this line to see if it works correctly
         if(checkCorrectAnswer(a, q)){
             if(currentPlayer==1)
-                player1Score+=questionPoints(q, d);
+                player1Score+=questionPoints(q);
             if(currentPlayer==2)
-                player2Score+=questionPoints(q, d);
-            if(currentPlayer==3)
-                player3Score+=questionPoints(q, d);
+                player2Score+=questionPoints(q);
         }
     }
     
     public boolean checkCorrectAnswer(String a, int q){
         if(questionBankInUse==1){
             if(a==answerBank1.get(q-1))
-                return true;
-            return false;
-        }
-        if(questionBankInUse==2){
-            if(a==answerBank2.get(q-1))
                 return true;
             return false;
         }
@@ -156,12 +145,13 @@ public class GioParty extends JPanel{
         myJFrame.setVisible(true);
         addBank();
         addCoversToBank();
-        coversToMake.add(1);
-        coversToMake.add(7);
-        coversToMake.add(16);
-        coversToMake.add(3);
-        coversToMake.add(11);
-        coversToMake.add(12);
+
+
+        int q = askForQuestionNumber(questionBank1);
+        buzz();
+        getAnswer(q);
+
+
     }
 
     private void constructImage(String fileName) {
