@@ -20,6 +20,7 @@ public class GioParty extends JPanel{
     private JFrame myJFrame;
     private ImageIcon myPic;
     private String fileName = "mafia1.jpeg";
+    private DrawRectangle cover1, cover2, cover3, cover4, cover5, cover6, cover7, cover8, cover9, cover10, cover11, cover12, cover13, cover14, cover15, cover16;
     
     public void addBank(){
         for (int i = 1; i < 17; i++){
@@ -107,22 +108,30 @@ public class GioParty extends JPanel{
 
     }
     public GioParty(){
-        myJFrame = new JFrame("Kill Maggie");
+        myJFrame = new JFrame("GioParty");
         myJFrame.add(this);
 
         constructImage(fileName);
+
+        cover1 = new DrawRectangle(1);
         myJFrame.setVisible(true);
+        
     }
 
     private void constructImage(String fileName) {
         File imageFile = new File("./images/" + fileName);
-        // an ImageIcon is a class that contains an image and knows how to draw itself
         myPic = new ImageIcon (imageFile.toString());
-        JLabel robotomizedMargot = new JLabel(myPic);
-        // sets the size of the window based on the picture loaded. 
+        // JLabel robotomizedMargot = new JLabel(myPic);
         myJFrame.setSize(myPic.getIconWidth(), myPic.getIconHeight() );
-        myJFrame.add(robotomizedMargot);
+        // myJFrame.add(robotomizedMargot);
     }
+
+    public void paintComponent(Graphics g) {
+        g.drawImage(myPic.getImage(), 0, 0, this);
+        cover1.draw(g);
+
+    }
+    
     public static void main(String[] args) {
         new GioParty();
     }
