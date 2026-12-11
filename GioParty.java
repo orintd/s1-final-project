@@ -12,6 +12,8 @@ public class GioParty extends JPanel{
     ArrayList<Integer> questionBank2 = new ArrayList<>();
     ArrayList<String> answerBank1 = new ArrayList<>();
     ArrayList<String> answerBank2 = new ArrayList<>();
+    ArrayList<DrawRectangle> coverBank = new ArrayList<>();
+    ArrayList<Integer> coversToMake = new ArrayList<>();
     int questionBankInUse = 1;
     int currentPlayer = 1;
     int player1Score = 0;
@@ -19,13 +21,35 @@ public class GioParty extends JPanel{
     int player3Score = 0;
     private JFrame myJFrame;
     private ImageIcon myPic;
-    private String fileName = "mafia1.jpeg";
+    // private String fileName = "mafia1.jpeg";
     private DrawRectangle cover1, cover2, cover3, cover4, cover5, cover6, cover7, cover8, cover9, cover10, cover11, cover12, cover13, cover14, cover15, cover16;
+    
+    public void addCoversToDraw(){
+        
+    }
+
+    public void addCoversToBank(){
+        coverBank.add(cover1);
+        coverBank.add(cover2);
+        coverBank.add(cover3);
+        coverBank.add(cover4);
+        coverBank.add(cover5);
+        coverBank.add(cover6);
+        coverBank.add(cover7);
+        coverBank.add(cover8);
+        coverBank.add(cover9);
+        coverBank.add(cover10);
+        coverBank.add(cover11);
+        coverBank.add(cover12);
+        coverBank.add(cover13);
+        coverBank.add(cover14);
+        coverBank.add(cover15);
+        coverBank.add(cover16);
+    }
     
     public void addBank(){
         for (int i = 1; i < 17; i++){
         questionBank1.add(i);
-        questionBank2.add(i);
         }
     }
 
@@ -44,7 +68,7 @@ public class GioParty extends JPanel{
                 currentPlayer = 3;
                 break;
             }
-            System.out.println("Try again, goon");
+            System.out.println("Try again, bozos");
     }
 
     }
@@ -111,25 +135,48 @@ public class GioParty extends JPanel{
         myJFrame = new JFrame("GioParty");
         myJFrame.add(this);
 
-        constructImage(fileName);
+        constructImage("mafia1.jpeg");
 
         cover1 = new DrawRectangle(1);
+        cover2 = new DrawRectangle(2);
+        cover3 = new DrawRectangle(3);
+        cover4 = new DrawRectangle(4);
+        cover5 = new DrawRectangle(5);
+        cover6 = new DrawRectangle(6);
+        cover7 = new DrawRectangle(7);
+        cover8 = new DrawRectangle(8);
+        cover9 = new DrawRectangle(9);
+        cover10 = new DrawRectangle(10);
+        cover11 = new DrawRectangle(11);
+        cover12 = new DrawRectangle(12);
+        cover13 = new DrawRectangle(13);
+        cover14 = new DrawRectangle(14);
+        cover15 = new DrawRectangle(15);
+        cover16 = new DrawRectangle(16);
         myJFrame.setVisible(true);
-        
+        addBank();
+        addCoversToBank();
+        coversToMake.add(1);
+        coversToMake.add(7);
+        coversToMake.add(16);
+        coversToMake.add(3);
+        coversToMake.add(11);
+        coversToMake.add(12);
     }
 
     private void constructImage(String fileName) {
         File imageFile = new File("./images/" + fileName);
         myPic = new ImageIcon (imageFile.toString());
-        // JLabel robotomizedMargot = new JLabel(myPic);
         myJFrame.setSize(myPic.getIconWidth(), myPic.getIconHeight() );
-        // myJFrame.add(robotomizedMargot);
     }
 
     public void paintComponent(Graphics g) {
         g.drawImage(myPic.getImage(), 0, 0, this);
-        cover1.draw(g);
-
+        for (int i = 1; i <= 16; i++){
+            if (coversToMake.contains(i)){
+                (coverBank.get(i-1)).draw(g);
+            }
+        }
     }
     
     public static void main(String[] args) {
