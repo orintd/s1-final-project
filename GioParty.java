@@ -9,6 +9,7 @@ import java.awt.event.*;
 public class GioParty extends JPanel{
     Scanner scanner = new Scanner(System.in);
     ArrayList<Integer> questionBank1 = new ArrayList<>();
+    ArrayList<String> imageBank = new ArrayList<>();
     ArrayList<String> answerBank1 = new ArrayList<>();
     ArrayList<DrawRectangle> coverBank = new ArrayList<>();
     ArrayList<Integer> coversToMake = new ArrayList<>();
@@ -18,11 +19,46 @@ public class GioParty extends JPanel{
     int player2Score = 0;
     private JFrame myJFrame;
     private ImageIcon myPic;
-    // private String fileName = "mafia1.jpeg";
     private DrawRectangle cover1, cover2, cover3, cover4, cover5, cover6, cover7, cover8, cover9, cover10, cover11, cover12, cover13, cover14, cover15, cover16;
     
-    public void addCoversToDraw(){
-        
+    public void addAnswersToBank1(){
+        answerBank1.add("Batman");
+        answerBank1.add("Medusa");
+        answerBank1.add("Flash");
+        answerBank1.add("Joker");
+        answerBank1.add("Finland");
+        answerBank1.add("Australia");
+        answerBank1.add("Canada");
+        answerBank1.add("Zimbabwe");
+        answerBank1.add("Ford");
+        answerBank1.add("Beetle");
+        answerBank1.add("Subaru");
+        answerBank1.add("Benz");
+        answerBank1.add("Car");
+        answerBank1.add("Coaster");
+        answerBank1.add("Coaster");
+        answerBank1.add("Car");
+
+
+    }
+
+    public void addImagesToBank(){
+        imageBank.add("1-question1.jpg");
+        imageBank.add("1-question2.jpg");
+        imageBank.add("1-question3.jpg");
+        imageBank.add("1-question4.jpg");
+        imageBank.add("1-question5.jpg");
+        imageBank.add("1-question6.jpg");
+        imageBank.add("1-question7.jpg");
+        imageBank.add("1-question8.jpg");
+        imageBank.add("1-question9.jpg");
+        imageBank.add("1-question10.jpg");
+        imageBank.add("1-question11.jpg");
+        imageBank.add("1-question12.jpg");
+        imageBank.add("1-question13.jpg");
+        imageBank.add("1-question14.jpg");
+        imageBank.add("1-question15.jpg");
+        imageBank.add("1-question16.jpg");
     }
 
     public void addCoversToBank(){
@@ -106,8 +142,10 @@ public class GioParty extends JPanel{
         if(checkCorrectAnswer(a, q)){
             if(currentPlayer==1)
                 player1Score+=questionPoints(q);
+                System.out.println("Player 1 gained " + questionPoints(q) + "points.");
             if(currentPlayer==2)
                 player2Score+=questionPoints(q);
+                System.out.println("Player 2 gained " + questionPoints(q) + "points.");
         }
     }
     
@@ -123,8 +161,7 @@ public class GioParty extends JPanel{
     public GioParty(){
         myJFrame = new JFrame("GioParty");
         myJFrame.add(this);
-
-        constructImage("mafia1.jpeg");
+        constructImage("1-question1.jpeg");
 
         cover1 = new DrawRectangle(1);
         cover2 = new DrawRectangle(2);
@@ -145,22 +182,45 @@ public class GioParty extends JPanel{
         myJFrame.setVisible(true);
         addBank();
         addCoversToBank();
+        addAnswersToBank1();
+        imageBank.add("1-question1.jpg");
+        imageBank.add("1-question2.jpg");
+        imageBank.add("1-question3.jpg");
+        imageBank.add("1-question4.jpg");
+        imageBank.add("1-question5.jpg");
+        imageBank.add("1-question6.jpg");
+        imageBank.add("1-question7.jpg");
+        imageBank.add("1-question8.jpg");
+        imageBank.add("1-question9.jpg");
+        imageBank.add("1-question10.jpg");
+        imageBank.add("1-question11.jpg");
+        imageBank.add("1-question12.jpg");
+        imageBank.add("1-question13.jpg");
+        imageBank.add("1-question14.jpg");
+        imageBank.add("1-question15.jpg");
+        imageBank.add("1-question16.jpg");
 
 
         int q = askForQuestionNumber(questionBank1);
+        constructImage(imageBank.get(q-1));
         buzz();
+        repaint();
         getAnswer(q);
+    }
 
-
+    private void showQuestion(int q){
+        
     }
 
     private void constructImage(String fileName) {
         File imageFile = new File("./images/" + fileName);
+        System.out.println("./images/" + fileName);
         myPic = new ImageIcon (imageFile.toString());
         myJFrame.setSize(myPic.getIconWidth(), myPic.getIconHeight() );
     }
 
     public void paintComponent(Graphics g) {
+        super.repaint();
         g.drawImage(myPic.getImage(), 0, 0, this);
         for (int i = 1; i <= 16; i++){
             if (coversToMake.contains(i)){
