@@ -126,7 +126,7 @@ public class GioParty extends JPanel{
             System.out.println("Enter a question on the board. ");
             q = scanner.nextInt();
             scanner.nextLine();
-            if (l.contains(q)){
+            if (l.contains(q-1)){
                 legal = true;
                 return q;
             }
@@ -200,6 +200,10 @@ public class GioParty extends JPanel{
                 System.out.println("Player 2 gained " + questionPoints(q) + " points.");
             }      
         }
+        else if (a.equals("pass")){
+            System.out.println("");
+            System.out.println("Player 2 passed.");
+        }
         else{
             System.out.println("");
             System.out.println("Incorrect. Back to the questions...");
@@ -271,11 +275,12 @@ public class GioParty extends JPanel{
             getAnswerFirstAnswer(currentQuestion);
             if(!firstAnswerCorrect){
                 currentPlayer = (currentPlayer + 1) % 2;
-                getAnswerSecondAnswer(currentQuestion);
+                getAnswerSecondAnswer(currentQuestion-1);
             }
             firstAnswerCorrect = false;
             coversToMake.add(currentQuestion);
-            questionBank1.remove(questionBank1.get(currentQuestion-1));
+            int rem = questionBank1.indexOf(currentQuestion);
+            questionBank1.remove(rem);
             waitABeat(1000);
         }
         constructImage("mafia1.jpeg");
