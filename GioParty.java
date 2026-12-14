@@ -161,8 +161,18 @@ public class GioParty extends JPanel{
             }      
         }
         else{
+            if(currentPlayer==0){
+                player1Score-=questionPoints(q);
+                System.out.println("");
+                System.out.println("Incorrect. Player 1 lost " + questionPoints(q) + " points.");    
+            }
+            if(currentPlayer==1){
+                player2Score-=questionPoints(q);
+                System.out.println("");
+                System.out.println("Incorrect. Player 2 lost " + questionPoints(q) + " points.");
+            } 
             System.out.println("");
-            System.out.println("Incorrect. The other player may now answer.");
+            System.out.println("The other player may now answer.");
         }
     }
 
